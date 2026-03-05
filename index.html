@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANGOÉ CRM – Register Your Account</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<style>
+ *,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+:root {
+	--blue-deep: #030d1c;
+	--blue-mid: #071830;
+	--blue-accent: #1565c0;
+	--blue-bright: #1e88e5;
+	--blue-glow: #42a5f5;
+	--cyan: #00e5ff;
+	--text-primary: #e8f4fd;
+	--text-muted: #7eaed0;
+	--glass-bg: rgba(6, 28, 58, 0.72);
+	--glass-border: rgba(66, 165, 245, 0.25);
+	--card-shadow: 0 0 60px rgba(21, 101, 192, 0.4), 0 0 120px rgba(21, 101, 192, 0.15);
+}
+
+body {
+	min-height: 100vh;
+	background: var(--blue-deep);
+	font-family: 'Exo 2', sans-serif;
+	color: var(--text-primary);
+	overflow-x: hidden;
+}
+
+.bg-scene {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+
+	background: url("B.jpeg");
+
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.bg-scene {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+}
+
+.bg-scene video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.bg-overlay {
+	position: absolute;
+	inset: 0;
+}
+
+.page-wrap {
+	position: relative;
+	z-index: 10;
+	width: 100%;
+	padding: 40px 0 0;
+}
+
+/* Left pane */
+.left-pane {
+	animation: fadeInLeft 0.9s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes fadeInLeft {
+	from {
+		opacity: 0;
+		transform: translateX(-40px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+/* Logo centered - no brand name text */
+.brand {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-bottom: 32px;
+}
+
+.brand img {
+	width: 160px;
+	height: auto;
+	display: block;
+}
+
+.tagline-main {
+	font-size: 34px;
+	font-weight: 800;
+	line-height: 1.2;
+	margin-bottom: 10px;
+	text-align: start;
+	background: linear-gradient(135deg, #e8f4fd 0%, #90caf9 60%, #42a5f5 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.tagline-sub {
+	font-size: 18px;
+	font-weight: 400;
+	color: var(--text-muted);
+	margin-bottom: 36px;
+	text-align: start;
+}
+
+.features {
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin-bottom: 42px;
+	padding: 0;
+}
+
+.features li {
+	display: flex;
+	align-items: start;
+	gap: 12px;
+	font-size: 15px;
+	font-weight: 500;
+	color: #b3d4f0;
+	letter-spacing: 0.3px;
+}
+
+.check-icon {
+	width: 22px;
+	height: 22px;
+	flex-shrink: 0;
+	min-width: 22px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 11px;
+}
+
+/* Right pane */
+.card-wrapper {
+	animation: fadeInRight 0.9s cubic-bezier(.16, 1, .3, 1) 0.15s both;
+}
+
+@keyframes fadeInRight {
+	from {
+		opacity: 0;
+		transform: translateX(40px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.login-card {
+	background: var(--glass-bg);
+	border: 1px solid var(--glass-border);
+	border-radius: 16px;
+	padding: 22px 22px;
+	backdrop-filter: blur(20px) saturate(160%);
+	-webkit-backdrop-filter: blur(20px) saturate(160%);
+	box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+}
+
+.card-title {
+	font-size: 14px;
+	font-weight: 600;
+	text-align: center;
+	color: var(--text-primary);
+	margin-bottom: 14px;
+	letter-spacing: 0.5px;
+}
+
+.input-group-custom {
+	position: relative;
+	margin-bottom: 9px;
+}
+
+.input-group-custom input,
+.input-group-custom select,
+.input-group-custom textarea {
+	width: 100%;
+	padding: 9px 38px 9px 9px;
+	background: rgba(3, 20, 45, 0.7);
+	border: 1px solid rgba(66, 165, 245, 0.22);
+	border-radius: 10px;
+	color: var(--text-primary);
+	font-family: 'Exo 2', sans-serif;
+	font-size: 13px;
+	outline: none;
+	transition: border-color 0.3s, box-shadow 0.3s;
+	appearance: none;
+	-webkit-appearance: none;
+	color: rgba(126, 174, 208, 0.5);
+}
+
+.input-group-custom textarea {
+	resize: none;
+	height: 40px;
+	padding-top: 9px;
+	line-height: 1.4;
+}
+
+.input-group-custom select option {
+	background: #071830;
+	color: var(--text-primary);
+}
+
+.input-group-custom input::placeholder,
+.input-group-custom textarea::placeholder {
+	color: rgba(126, 174, 208, 0.5);
+}
+
+.input-group-custom input:focus,
+.input-group-custom select:focus,
+.input-group-custom textarea:focus {
+	border-color: var(--blue-glow);
+	box-shadow: 0 0 0 3px rgba(66, 165, 245, 0.12), 0 0 20px rgba(66, 165, 245, 0.1);
+}
+
+.input-icon-left {
+	position: absolute;
+	left: 11px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--text-muted);
+	font-size: 14px;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.input-icon-left.top-align {
+	top: 12px;
+	transform: none;
+}
+
+.dropdown-arrow {
+	position: absolute;
+	right: 11px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--text-muted);
+	font-size: 11px;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.toggle-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: rgba(3, 20, 45, 0.7);
+	border: 1px solid rgba(66, 165, 245, 0.22);
+	border-radius: 10px;
+	padding: 8px 12px;
+	margin-bottom: 9px;
+}
+
+.toggle-icon {
+	font-size: 14px;
+	color: var(--text-muted);
+}
+
+.toggle-label {
+	font-size: 13px;
+	color: rgba(126, 174, 208, 0.5);
+	flex: 1;
+}
+
+.yn-btns {
+	display: flex;
+	gap: 6px;
+}
+
+.yn-btn {
+	padding: 4px 16px;
+	border-radius: 6px;
+	border: 1px solid rgba(66, 165, 245, 0.3);
+	background: transparent;
+	color: var(--text-muted);
+	font-family: 'Exo 2', sans-serif;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.yn-btn:hover {
+	border-color: rgba(66, 165, 245, 0.6);
+	color: var(--text-primary);
+}
+
+.yn-btn.active {
+	background: linear-gradient(135deg, #1565c0, #1e88e5);
+	border-color: #42a5f5;
+	color: #fff;
+	box-shadow: 0 0 10px rgba(21, 101, 192, 0.5);
+}
+
+.size-selector {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	margin-bottom: 12px;
+}
+
+.size-selector-btns {
+	display: flex;
+	gap: 6px;
+}
+
+.size-selector p {
+	font-size: 12px;
+	color: var(--text-muted);
+	white-space: nowrap;
+	margin: 0;
+	text-align: start;
+}
+
+.size-btn {
+	flex: 1;
+	padding: 7px 4px;
+	background: rgba(3, 20, 45, 0.7);
+	border: 1px solid rgba(66, 165, 245, 0.22);
+	border-radius: 8px;
+	color: var(--text-muted);
+	font-family: 'Exo 2', sans-serif;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	text-align: center;
+	transition: all 0.2s;
+}
+
+.size-btn:hover {
+	border-color: rgba(66, 165, 245, 0.5);
+	color: var(--text-primary);
+}
+
+.size-btn.active {
+	background: linear-gradient(135deg, #1565c0, #1e88e5);
+	border-color: #42a5f5;
+	color: #fff;
+	box-shadow: 0 0 12px rgba(21, 101, 192, 0.5);
+}
+
+.btn-signin {
+
+	width: 100%;
+	padding: 11px;
+
+	background: linear-gradient(135deg,
+			#e7c77a 0%,
+			#d4a84a 40%,
+			#b38b2d 70%,
+			#9c7a2c 100%);
+
+	border: none;
+	border-radius: 10px;
+
+	color: #1a1a1a;
+
+	font-family: 'Rajdhani', sans-serif;
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+
+	cursor: pointer;
+
+	position: relative;
+	overflow: hidden;
+
+	box-shadow:
+		0 4px 18px rgba(212, 168, 74, 0.6),
+		0 0 25px rgba(212, 168, 74, 0.35);
+
+	transition: transform 0.2s, box-shadow 0.2s;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+}
+
+.btn-signin:hover {
+
+	transform: translateY(-2px);
+
+	box-shadow:
+		0 8px 28px rgba(212, 168, 74, 0.8),
+		0 0 40px rgba(212, 168, 74, 0.45);
+}
+
+/* .btn-signin { width: 100%; padding: 11px; background: linear-gradient(135deg, #1565c0 0%, #1e88e5 50%, #29b6f6 100%); border: none; border-radius: 10px; color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; position: relative; overflow: hidden; box-shadow: 0 4px 24px rgba(21,101,192,0.5), 0 0 40px rgba(30,136,229,0.2); transition: transform 0.2s, box-shadow 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px; }
+  .btn-signin::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent); } */
+.btn-signin:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 32px rgba(21, 101, 192, 0.7), 0 0 60px rgba(30, 136, 229, 0.3);
+}
+
+.btn-signin:active {
+	transform: translateY(0);
+}
+
+.btn-arrow {
+	font-size: 18px;
+	position: relative;
+	z-index: 1;
+}
+
+.auth-links-inline {
+	display: flex;
+	justify-content: center;
+	gap: 6px;
+	margin-bottom: 10px;
+	font-size: 12px;
+}
+
+.auth-links-inline a {
+	color: var(--text-muted);
+	text-decoration: none;
+}
+
+.auth-links-inline a span {
+	color: var(--blue-glow);
+}
+
+.footer-lastlogins {
+	font-size: 10px;
+	text-align: center;
+	margin-top: 8px;
+}
+
+/* What's New */
+.whats-new-card {
+	background: var(--glass-bg);
+	border: 1px solid var(--glass-border);
+	border-radius: 14px;
+	padding: 14px 18px;
+	backdrop-filter: blur(20px) saturate(160%);
+	-webkit-backdrop-filter: blur(20px) saturate(160%);
+	box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	position: relative;
+	overflow: hidden;
+}
+
+.whats-new-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 10%;
+	right: 10%;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, rgba(66, 165, 245, 0.5), transparent);
+}
+
+.whats-new-title {
+	font-family: 'Rajdhani', sans-serif;
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--text-primary);
+	margin-bottom: 10px;
+	letter-spacing: 0.5px;
+}
+
+.wn-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 5px;
+	padding: 7px 10px;
+	background: rgba(3, 20, 45, 0.5);
+	border: 1px solid rgba(66, 165, 245, 0.15);
+	border-radius: 10px;
+	transition: border-color 0.25s, background 0.25s, transform 0.2s;
+	cursor: pointer;
+	height: 100%;
+}
+
+.wn-item:hover {
+	border-color: rgba(66, 165, 245, 0.35);
+	background: rgba(21, 101, 192, 0.15);
+	transform: translateY(-2px);
+}
+
+.wn-icon {
+	width: 32px;
+	height: 32px;
+	flex-shrink: 0;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.wn-icon-ai {
+	background: linear-gradient(135deg, rgba(255, 100, 60, 0.25), rgba(255, 140, 0, 0.15));
+	border: 1px solid rgba(255, 120, 50, 0.35);
+	box-shadow: 0 0 16px rgba(255, 100, 60, 0.25);
+}
+
+.wn-icon-dash {
+	background: linear-gradient(135deg, rgba(30, 136, 229, 0.25), rgba(66, 165, 245, 0.15));
+	border: 1px solid rgba(66, 165, 245, 0.35);
+	box-shadow: 0 0 16px rgba(30, 136, 229, 0.25);
+}
+
+.wn-icon-audit {
+	background: linear-gradient(135deg, rgba(100, 181, 246, 0.2), rgba(0, 229, 255, 0.15));
+	border: 1px solid rgba(0, 229, 255, 0.3);
+	box-shadow: 0 0 16px rgba(0, 229, 255, 0.2);
+}
+
+.wn-name {
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--text-primary);
+	margin-bottom: 1px;
+	line-height: 1.3;
+}
+
+.wn-live {
+	display: inline-block;
+	font-size: 9px;
+	font-weight: 700;
+	letter-spacing: 1.5px;
+	color: #00e5ff;
+	text-transform: uppercase;
+	margin-bottom: 2px;
+}
+
+.wn-desc {
+	font-size: 10px;
+	color: var(--text-muted);
+	line-height: 1.4;
+}
+
+.btn-explore {
+	padding: 6px 16px;
+	background: transparent;
+	border: 1px solid rgba(66, 165, 245, 0.4);
+	border-radius: 6px;
+	color: var(--blue-glow);
+	font-family: 'Exo 2', sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.2s;
+	letter-spacing: 0.5px;
+}
+
+.btn-explore:hover {
+	background: rgba(21, 101, 192, 0.2);
+	border-color: var(--blue-glow);
+	color: #fff;
+	transform: translateX(3px);
+}
+
+/* Footer */
+.site-footer {
+	background: #0a0f1e;
+	padding: 15px 0;
+	border-top: 1px solid rgba(66, 165, 245, 0.15);
+	margin-top: 24px;
+}
+
+.footer-container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.footer-left {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.footer-badge-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 14px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #c5ddf5;
+	font-family: 'Rajdhani', sans-serif;
+	border-right: 1px solid rgba(66, 165, 245, 0.2);
+	white-space: nowrap;
+}
+
+.footer-badge-item:last-child {
+	border-right: none;
+}
+
+.badge-img {
+	height: 30px;
+	width: auto;
+	object-fit: contain;
+	transition: 0.3s ease;
+}
+
+.badge-img:hover {
+	transform: scale(1.1);
+}
+
+.footer-version {
+	text-align: right;
+	font-size: 12px;
+	color: rgba(126, 174, 208, 0.7);
+	font-family: 'Rajdhani', sans-serif;
+	line-height: 1.6;
+}
+
+.footer-version span {
+	display: block;
+}
+
+.secure-build {
+	color: rgba(126, 174, 208, 0.5);
+}
+
+.neutral-logo img {
+	width: 90px;
+	margin-left: 15px;
+}
+.left-pane-side {
+	height: 650px;
+}
+.left-pane {
+	    height: 457px;
+}
+
+@media (max-width: 991.98px) {
+	.tagline-main {
+		font-size: 26px;
+		
+	}
+
+	.login-card {
+		padding: 22px 18px;
+	}
+	.footer-container{
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+}
+
+.footer-left{
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-badge-item{
+    border-right: none;
+    padding: 0 8px;
+}
+
+.neutral-logo img{
+    margin-left: 0;
+}
+
+.footer-version{
+    text-align: center;
+}
+}
+
+@media (max-width: 767.98px) {
+	.page-wrap {
+		padding: 24px 0 0;
+	}
+
+	.tagline-main {
+		font-size: 22px;
+		
+	}
+
+	.tagline-sub {
+		font-size: 15px;
+		
+	}
+
+	.footer-badge-item {
+		border-right: none;
+	}
+
+	.footer-version {
+		text-align: center;
+		margin-top: 8px;
+	}
+		.left-pane-side {
+    height: 740px;
+}
+}
+
+@media (max-width: 575.98px) {
+	.tagline-main {
+		font-size: 20px;
+		
+	}
+
+	.login-card {
+		padding: 22px 16px;
+	}
+
+	.size-btn {
+		font-size: 11px;
+		padding: 6px 2px;
+	}
+
+	.brand img {
+		width: 120px;
+	}
+	
+	.left-pane-side {
+    height: 716px;
+}
+.footer-left {
+	gap: 7px;
+}
+
+.site-footer{
+    padding: 20px 10px;
+}
+
+.footer-left{
+    gap: 8px;
+}
+
+.footer-badge-item{
+    padding: 0 6px;
+}
+
+.badge-img{
+    height: 32px;
+}
+
+.neutral-logo img{
+    width: 70px;
+}
+
+.footer-version{
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.footer-version span{
+    display:block;
+}
+.whats-new-card {
+	margin-left: 20px;
+    margin-right: 20px;
+}
+}
+ </style>
+</head>
+<body>
+
+<div class="bg-scene">
+  <video autoplay muted loop playsinline>
+    <source src="backgrounds.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay"></div>
+</div>
+
+<div class="page-wrap">
+  <div class="container-xl px-3 px-md-4">
+    <div class="row align-items-stretch gy-4 gx-4 gx-lg-5">
+
+      <!-- LEFT PANE -->
+      <div class="col-12 col-lg-7 d-flex flex-column left-pane-side gap-0">
+        <div class="left-pane">
+
+          <!-- Logo only — centered, no brand name text -->
+          <div class="brand">
+            <img src="sengoe.png" alt="Sangoé Logo">
+          </div>
+
+          <div class="tagline-main">AI-Powered Enterprise OS</div>
+          <div class="tagline-sub">for Advanced Business Intelligence</div>
+
+          <ul class="features">
+            <li><span class="check-icon">✓</span> Unified Control Hub</li>
+            <li><span class="check-icon">✓</span> AI-Driven Automation Workflow</li>
+            <li><span class="check-icon">✓</span> Real-Time Strategic Insights</li>
+            <li><span class="check-icon">✓</span> Zero-Trust Security Framework</li>
+          </ul>
+        </div>
+
+        <!-- WHAT'S NEW -->
+        <div class="whats-new-card flex-grow-1">
+          <div class="whats-new-title">What's New in Sangoé</div>
+          <div class="row g-2">
+            <div class="col-12 col-md-4">
+              <div class="wn-item">
+                <div class="wn-icon wn-icon-ai">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L13.5 8.5L20 7L15.5 12L20 17L13.5 15.5L12 22L10.5 15.5L4 17L8.5 12L4 7L10.5 8.5Z" fill="#ff7043" stroke="#ff9800" stroke-width="0.5"/>
+                    <circle cx="12" cy="12" r="2.5" fill="#ffcc02"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="wn-name">AI Task Intelligence Engine</div>
+                  <div class="wn-live">⬤ Live Now</div>
+                  <div class="wn-desc">Behavior-driven prioritization</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="wn-item">
+                <div class="wn-icon wn-icon-dash">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="13" width="4" height="8" rx="1" fill="#42a5f5"/>
+                    <rect x="9" y="9" width="4" height="12" rx="1" fill="#1e88e5"/>
+                    <rect x="15" y="5" width="4" height="16" rx="1" fill="#1565c0"/>
+                    <polyline points="3,13 9,9 15,5 19,5" stroke="#00e5ff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    <circle cx="19" cy="5" r="1.5" fill="#00e5ff"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="wn-name">Executive Dashboard v2.1</div>
+                  <div class="wn-desc">Predictive KPI &amp; Analytics</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="wn-item">
+                <div class="wn-icon wn-icon-audit">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L4 6V12C4 16.4 7.4 20.5 12 22C16.6 20.5 20 16.4 20 12V6L12 2Z" stroke="#00e5ff" stroke-width="1.5" fill="rgba(0,229,255,0.1)"/>
+                    <path d="M9 12L11 14L15 10" stroke="#00e5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="wn-name">Advanced Audit &amp; Risk Monitor</div>
+                  <div class="wn-desc">Compliance &amp; Threat Alerts</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end mt-2">
+            <button class="btn-explore">Explore Updates →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANE: Registration Card -->
+      <div class="col-12 col-lg-5 d-flex align-items-center">
+        <div class="card-wrapper w-100">
+          <div class="login-card">
+            <div class="card-title">Register Your Account</div>
+
+            <div class="input-group-custom">
+              <!-- <span class="input-icon-left">👤</span> -->
+              <input type="text" placeholder="Full Name" />
+            </div>
+            <div class="input-group-custom">
+              <!-- <span class="input-icon-left">🏢</span> -->
+              <input type="text" placeholder="Organization Name" />
+            </div>
+            <div class="input-group-custom">
+              <!-- <span class="input-icon-left">📞</span> -->
+              <input type="tel" placeholder="Phone Number" />
+            </div>
+            <div class="input-group-custom">
+              <!-- <span class="input-icon-left">✉️</span> -->
+              <input type="email" placeholder="Email Address" />
+            </div>
+            <div class="input-group-custom">
+              <!-- <span class="input-icon-left">✈️</span> -->
+              <select>
+                <option value="" disabled selected>Industry</option>
+                <option>Technology</option>
+                <option>Finance & Banking</option>
+                <option>Healthcare</option>
+                <option>Manufacturing</option>
+                <option>Retail & E-commerce</option>
+                <option>Education</option>
+                <option>Real Estate</option>
+                <option>Logistics</option>
+                <option>Other</option>
+              </select>
+              <span class="dropdown-arrow">▼</span>
+            </div>
+            <div class="input-group-custom">
+              <!-- <span class="input-icon-left">📍</span> -->
+              <select>
+                <option value="" disabled selected>Location</option>
+                <option>India</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+                <option>UAE</option>
+                <option>Singapore</option>
+                <option>Australia</option>
+                <option>Germany</option>
+                <option>Other</option>
+              </select>
+              <span class="dropdown-arrow">▼</span>
+            </div>
+
+            <!-- <div class="toggle-row"> -->
+              <!-- <span class="toggle-icon">🔑</span> -->
+              <!-- <span class="toggle-label">Present CRM</span>
+              <select>
+                <button class="yn-btn" onclick="selectYN(this, 'yes')" id="ynYes">Yes</button>
+                <button class="yn-btn active" onclick="selectYN(this, 'no')" id="ynNo">No</button>
+              </select>
+              <span class="dropdown-arrow">▼</span> -->
+              
+              <!-- <div class="yn-btns">
+                <button class="yn-btn" onclick="selectYN(this, 'yes')" id="ynYes">Yes</button>
+                <button class="yn-btn active" onclick="selectYN(this, 'no')" id="ynNo">No</button>
+              </div> -->
+            <!-- </div> -->
+             <div class="toggle-row">
+                <span class="toggle-label">Present CRM</span>
+
+                     <div class="yn-btns">
+                      <button type="button" class="yn-btn" onclick="selectYN(this,'yes')" id="ynYes">Yes</button>
+                      <button type="button" class="yn-btn active" onclick="selectYN(this,'no')" id="ynNo">No</button>
+                       </div>
+
+                     </div>
+            <div class="input-group-custom" id="crmNameField">
+              <!-- <span class="input-icon-left">💼</span> -->
+              <input type="text" placeholder="CRM Name" />
+            </div>
+
+            <div class="input-group-custom">
+              <!-- <span class="input-icon-left top-align" style="top:12px; transform:none;">💬</span> -->
+              <textarea placeholder="Why you need this..."></textarea>
+            </div>
+
+            <div class="size-selector">
+              <p>Total Team </p>
+              <div class="size-selector-btns">
+                <button class="size-btn active" onclick="selectSize(this)">1-10</button>
+                <button class="size-btn" onclick="selectSize(this)">10-20</button>
+                <button class="size-btn" onclick="selectSize(this)">20-50</button>
+                <button class="size-btn" onclick="selectSize(this)">50+</button>
+              </div>
+            </div>
+
+            <button class="btn-signin">
+              REGISTER NOW <span class="btn-arrow">›</span>
+            </button>
+
+            <div class="footer-lastlogins" style="margin-bottom:6px;">
+              Last login: <b>Mumbai, India</b> &nbsp;|&nbsp; Chrome &nbsp;|&nbsp; Feb 27, 2026
+            </div>
+            <div class="auth-links-inline mt-1">
+              Already have an account? <a href="index.html"><span>Sign In</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container-xl footer-container">
+      <div class="footer-left">
+        <div class="footer-badge-item">
+			<img src="iso9001.png" alt="ISO 9001" class="badge-img">
+		</div>
+        <div class="footer-badge-item">
+			<img src="iso27001.png" alt="ISO 27001" class="badge-img">
+		</div>
+        <div class="footer-badge-item">
+			<img src="iso42001.png" alt="ISO 42001" class="badge-img">
+		</div>
+        <div class="footer-badge-item">
+			<img src="pci.png" alt="PCI DSS" class="badge-img">
+		</div>
+        <div class="footer-badge-item">
+			<img src="esg.png" alt="ESG Aligned" class="badge-img">
+		</div>
+        <div class="footer-badge-item">
+			<img src="SDGS.png" alt="SDG Contributor" class="badge-img">
+		</div>
+        <div class="neutral-logo">
+			<img src="neutrals.png" alt="Neutral Logo">
+		</div>
+      </div>
+      <div class="footer-version">
+        <span style="color: white; font-size: 13px;">Paper Saved 24,353 Pages</span>
+        <span>Version 2.3.1.1</span>
+        <span class="secure-build">Secure Enterprise Build</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function selectYN(btn, val) {
+    document.getElementById('ynYes').classList.remove('active');
+    document.getElementById('ynNo').classList.remove('active');
+    btn.classList.add('active');
+    const field = document.getElementById('crmNameField');
+    field.style.display = val === 'yes' ? 'block' : 'none';
+  }
+
+  function selectSize(btn) {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  document.getElementById('crmNameField').style.display = 'none';
+
+function selectYN(btn,val){
+
+  document.getElementById("ynYes").classList.remove("active");
+  document.getElementById("ynNo").classList.remove("active");
+
+  btn.classList.add("active");
+
+  const crmField=document.getElementById("crmNameField");
+
+  if(val==="yes"){
+    crmField.style.display="block";
+  }else{
+    crmField.style.display="none";
+  }
+
+}
+</script>
+</script>
+</body>
+</html>
